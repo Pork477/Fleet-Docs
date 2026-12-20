@@ -1,0 +1,11 @@
+id: xp
+display-name: "&bXP Booster"
+icon: EXPERIENCE_BOTTLE
+multiplier: 2.0
+length-seconds: 600
+audience: GLOBAL
+bossbar:
+  color: BLUE
+  style: SEGMENTED_10
+hooks:
+  - vanilla:xp

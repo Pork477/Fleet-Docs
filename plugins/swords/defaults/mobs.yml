@@ -1,0 +1,34 @@
+# Fleet Swords | Mob Levels
+# A mob starts at level 1. Each threshold is the total kills for the next level.
+# Override level-thresholds per mob to give it a separate progression curve.
+# Add or remove Bukkit entity types below, then run /sword reload.
+# Unsupported entity types are skipped. Players and armor stands are excluded.
+# Optional fields: enabled, display-name, icon, xp-per-kill, elite,
+# required-sword-level, required-player-level, level-thresholds.
+# Only the mobs below are eligible for Fleet combat effects and progression.
+level-thresholds: [10, 25, 50, 100, 250]
+
+mobs:
+  ZOMBIE: {xp-per-kill: 5, icon: ZOMBIE_HEAD}
+  SKELETON: {xp-per-kill: 6, icon: SKELETON_SKULL}
+  SPIDER: {xp-per-kill: 5, icon: SPIDER_EYE}
+  CREEPER: {xp-per-kill: 8, icon: CREEPER_HEAD}
+  SLIME: {xp-per-kill: 4, icon: SLIME_BALL}
+  CAVE_SPIDER: {xp-per-kill: 6, icon: FERMENTED_SPIDER_EYE}
+  HUSK: {xp-per-kill: 6, icon: HUSK_SPAWN_EGG}
+  STRAY: {xp-per-kill: 7, icon: STRAY_SPAWN_EGG}
+  SILVERFISH: {xp-per-kill: 4, icon: SILVERFISH_SPAWN_EGG}
+  WITCH: {xp-per-kill: 12, icon: GLASS_BOTTLE}
+  ENDERMAN: {xp-per-kill: 14, icon: ENDER_PEARL, elite: true}
+  BLAZE: {xp-per-kill: 12, icon: BLAZE_ROD, elite: true}
+  MAGMA_CUBE: {xp-per-kill: 8, icon: MAGMA_CREAM}
+  ZOMBIFIED_PIGLIN: {xp-per-kill: 7, icon: GOLD_NUGGET}
+  WITHER_SKELETON: {xp-per-kill: 15, icon: WITHER_SKELETON_SKULL, elite: true}
+  GHAST: {xp-per-kill: 15, icon: GHAST_TEAR, elite: true}
+  DROWNED: {xp-per-kill: 7, icon: DROWNED_SPAWN_EGG}
+  PILLAGER: {xp-per-kill: 9, icon: CROSSBOW}
+  PHANTOM: {xp-per-kill: 10, icon: PHANTOM_MEMBRANE}
+  GUARDIAN: {xp-per-kill: 12, icon: PRISMARINE_SHARD, elite: true}
+  RAVAGER: {xp-per-kill: 24, icon: SADDLE, elite: true}
+  SHULKER: {xp-per-kill: 14, icon: SHULKER_SHELL, elite: true}
+

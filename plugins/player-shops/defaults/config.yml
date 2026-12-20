@@ -1,0 +1,66 @@
+# FleetPlayerShops configuration
+# Changes to this file require a server restart unless your server has a plugin reload workflow.
+
+shops:
+  # Default price used when a new shop is placed.
+  default-price: 1.00
+
+  # Trade button amounts shown to customers on the bottom row.
+  # Keep this at exactly 3 values. The GUI uses them left-to-right.
+  trade-amounts:
+    - 1
+    - 32
+    - 64
+
+  # If true, closing the owner preview GUI returns the owner to the manage GUI.
+  return-to-manage-after-preview: true
+
+  # If true, owners cannot break or delete shops until stored quantity is 0.
+  require-empty-before-break: true
+  require-empty-before-delete: true
+
+economy:
+  # If true, failed economy operations are logged to console.
+  # Useful for diagnosing Vault/economy plugin compatibility.
+  log-failed-transactions: true
+
+  # If true and Vault cannot immediately pay an offline owner for sell-shop sales,
+  # earnings are stored in ledger.yml and paid when the owner joins.
+  queue-offline-owner-earnings: true
+
+display:
+  # Master toggle for holograms and floating item displays.
+  enabled: true
+
+  # Rebuild displays after startup. This helps worlds/chunks finish loading first.
+  startup-refresh-delay-ticks: 40
+
+  hologram:
+    enabled: true
+    # Height above the placed enchanting table.
+    y-offset: 2.15
+    shadowed: false
+    see-through: false
+
+  item:
+    enabled: true
+    # Height above the placed enchanting table.
+    y-offset: 1.62
+    scale: 0.55
+
+    animation:
+      enabled: true
+      # Higher interval means less CPU, lower interval means smoother movement.
+      interval-ticks: 2
+      amplitude: 0.12
+      speed-ms: 450.0
+
+custom-items:
+  # Enables custom item identity checks for plugins such as ExecutableItems,
+  # SCore, ItemsAdder, Oraxen, MMOItems, MythicMobs, and similar PDC-based items.
+  enabled: true
+
+  # If true, custom-model-data can identify custom items when no plugin PDC id exists.
+  # Leave on for most custom item packs. Turn off if your server uses custom model data
+  # only for cosmetics on otherwise normal items.
+  match-custom-model-data: true

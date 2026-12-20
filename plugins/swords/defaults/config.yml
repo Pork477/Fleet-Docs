@@ -1,0 +1,167 @@
+# ============================================================
+#                        FLEET SWORDS
+# ============================================================
+# Run /sword reload after editing. Currency mode and autosave
+# interval take effect on restart. Edit the mob roster in mobs.yml.
+
+settings:
+  particles: true
+  sounds: true
+  auto-save-interval: 300
+  # Empty allows all worlds. Otherwise list exact Bukkit world names.
+  allowed-worlds: []
+  collect-drops: true
+  # When true, prevent Fleet Sword hits on roster mobs whose requirements
+  # the player or equipped sword has yet to reach. Other weapons play normally.
+  enforce-mob-requirements: false
+  mob-level-up-message: true
+  area-requires-line-of-sight: true
+  max-enchant-radius: 8
+  max-mobs-per-hit: 12
+  max-items-per-drop: 64
+  finder-rewards-on-area-kills: false
+
+currency:
+  # auto: use HarvesterHoe if installed, otherwise FleetPickaxes' wallet
+  # if installed, otherwise use a local balance.
+  # shared: use a Fleet provider or hold earnings until one is available.
+  # local: use Fleet Swords' wallet regardless of installed plugins.
+  mode: auto
+  display-name: 'XP'
+
+item:
+  # Diamond is the fallback on versions without Netherite.
+  material: NETHERITE_SWORD
+  display-name: '&6&lFLEET SWORD'
+  glint: true
+  unbreakable: true
+  # custom-model-data: 1001
+
+gui:
+  enchantments-title: '&0&l» &8Enchantments'
+  mob-levels-title: '&0&l» &8Mob Levels'
+  mob-manager-title: '&0&l» &4Admin &8| &dMob Manager'
+
+# Damage numbers are health points (2 points = 1 heart).
+# Each proc has a diminishing-return chance curve up to its maximum.
+enchant-tuning:
+  strength-damage-per-level: 0.5
+  maximum-bonus-damage: 30
+  # Extra melee damage for each level above 1 on the targeted mob type.
+  mob-level-damage-per-level: 0
+  cleave-radius: 2.0
+  cleave-radius-per-level: 0.25
+  cleave-damage: 2.0
+  cleave-damage-per-level: 0.25
+  looting-percent-per-level: 15
+  xp-boost-percent-per-level: 25
+  double-drop-percent-per-level: 5
+  double-drop-max-percent: 30
+  transmute-percent-per-level: 2
+  transmute-max-percent: 20
+  # A matching drop replaces its material with the configured reward.
+  transmute-rewards:
+    ROTTEN_FLESH: LEATHER
+    BONE: IRON_INGOT
+    SPIDER_EYE: GOLD_INGOT
+    BLAZE_ROD: DIAMOND
+  air-strike-percent-per-level: 2
+  air-strike-max-percent: 10
+  air-strike-radius: 5.0
+  air-strike-damage: 6.0
+  tnt-percent-per-level: 3
+  tnt-max-percent: 12
+  tnt-blast-radius: 3.5
+  tnt-damage: 9.0
+  mob-smasher-percent-per-level: 8
+  mob-smasher-max-percent: 35
+  mob-smasher-health: 8.0
+  mob-smasher-damage: 6.0
+  bountiful-percent-per-level: 10
+  bountiful-max-percent: 30
+  elite-hunter-bonus-xp-per-level: 2
+  divine-area-radius-per-level: 0.5
+  divine-looting-per-level: 0.25
+  divine-combat-multiplier-per-level: 1
+
+# The 16 enchantments retain the Fleet menu slots and purchase curves.
+# Optional controls: enabled, max-level, display-name, description, head-value.
+# Finder commands run as console and accept {player}, {level}, and {mob}.
+# Money Finder uses the server's economy command. Set a command to '' to disable the reward.
+enchantments:
+  cleave: {base-cost: 200, cost-multiplier: 2.0}
+  looting: {base-cost: 300, cost-multiplier: 2.2}
+  xp-boost: {base-cost: 150, cost-multiplier: 2.0}
+  double-drop: {base-cost: 600, cost-multiplier: 2.3}
+  strength: {base-cost: 250, cost-multiplier: 1.8}
+  key-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    key-chance: 5
+    key-max-chance: 25
+    key-command: 'give {player} tripwire_hook 1'
+  money-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    money-chance: 5
+    money-max-chance: 25
+    money-command: 'eco give {player} 100'
+  transmute: {base-cost: 900, cost-multiplier: 2.5}
+  air-strike: {base-cost: 1200, cost-multiplier: 2.8}
+  tnt-enchant: {base-cost: 800, cost-multiplier: 2.3}
+  mob-smasher: {base-cost: 1000, cost-multiplier: 2.6}
+  spawner-finder:
+    base-cost: 750
+    cost-multiplier: 2.6
+    spawner-chance: 3
+    spawner-max-chance: 15
+    # A spawner plugin can use its own command and the {mob} placeholder.
+    spawner-command: 'give {player} minecraft:spawner 1'
+    spawner-command-legacy: 'give {player} minecraft:mob_spawner 1'
+  bountiful: {base-cost: 700, cost-multiplier: 2.4}
+  elite-hunter: {base-cost: 400, cost-multiplier: 2.1}
+  divine-combat: {base-cost: 5000, cost-multiplier: 3.0}
+  auto-sell: {base-cost: 250000, cost-multiplier: 1.0, max-level: 1}
+
+# Vault and an economy provider are required for Auto-Sell.
+# Prices are per item. Unpriced drops are collected or dropped as configured.
+auto-sell:
+  prices:
+    ROTTEN_FLESH: 0.5
+    BONE: 1.0
+    ARROW: 0.5
+    STRING: 0.8
+    SPIDER_EYE: 1.0
+    GUNPOWDER: 1.5
+    SLIME_BALL: 2.0
+    ENDER_PEARL: 4.0
+    BLAZE_ROD: 5.0
+    MAGMA_CREAM: 2.5
+    GHAST_TEAR: 7.0
+    PRISMARINE_SHARD: 2.0
+    SHULKER_SHELL: 8.0
+
+messages:
+  no-permission: '&cYou do not have permission to use this!'
+  must-hold-sword: '&cYou must be holding your Fleet Sword!'
+  not-your-sword: '&cThis Fleet Sword belongs to another player.'
+  receive-sword: '&6&l» You received a Fleet Sword!'
+  receive-sword-from-admin: '&6&l» You received a Fleet Sword from an admin!'
+  give-sword-to: '&aGave a Fleet Sword to &e{player}&a.'
+  inventory-full: '&cInventory full! &7Extra drops fell on the ground.'
+  config-reloaded: '&aFleet Swords configuration reloaded.'
+  progress-reset: '&cYour Fleet Swords combat progress has been reset by an admin.'
+  key-found: '&6&lKEY FOUND! &7Lucky mob reward!'
+  money-found: '&a&lMONEY FOUND! &7Economy reward triggered!'
+  spawner-found: '&5&lSPAWNER FOUND! &7Lucky mob reward!'
+  auto-sell-actionbar: '&a&lAUTO-SELL &8• &a+{currency}'
+  xp-actionbar: '&6» &e+{amount} &6XP{level-suffix}'
+  xp-level-suffix: ' &8• &7Sword Lv &6{level}'
+  upgrade-success: '&a{enchant} &aupgraded to Level &6{level}&a! &8(-{amount} {currency})'
+  upgrade-too-expensive: '&cNeed &e{amount} {currency}&c. You have &e{available}&c.'
+  upgrade-unknown: '&cUnknown enchantment.'
+  currency-unavailable: '&cThe shared enchantment balance is currently unavailable.'
+  balance-set: '&a{player} has &e{amount} {currency} &aavailable.'
+  mob-locked: '&c{mob} &crequires Sword Lv &e{sword} &cand Combat Lv &e{level}&c.'
+  mob-level-up: '&6&lMOB LEVEL UP &8• &f{mob} &7reached &eLevel {level}&7!'
+

@@ -1,0 +1,14 @@
+# Fleet Monthly | Server settings
+# Edit crate names, themes and reward pools in crates.yml or /mcrate admin.
+# Restart the server after manual YAML edits.
+
+wheel:
+  # Vertical offset in blocks, measured from the placed block's base.
+  height: 1.20
+  # Sound effects play locally around the wheel.
+  sounds: true
+
+announcements:
+  # Enabled individually in the crate editor. Supports & colors.
+  # Placeholders: {player}, {crate}
+  format: '&f{player} &7is opening {crate}&7!'

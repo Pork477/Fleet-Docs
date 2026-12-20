@@ -1,0 +1,11 @@
+id: speed
+display-name: "&bSpeed Booster"
+icon: SUGAR
+multiplier: 1.3
+length-seconds: 300
+audience: PERSONAL
+bossbar:
+  color: YELLOW
+  style: SOLID
+hooks:
+  - vanilla:speed

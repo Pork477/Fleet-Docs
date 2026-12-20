@@ -1,0 +1,11 @@
+id: crops
+display-name: "&aCrop Drops Booster"
+icon: WHEAT
+multiplier: 2.0
+length-seconds: 600
+audience: GLOBAL
+bossbar:
+  color: GREEN
+  style: SEGMENTED_10
+hooks:
+  - vanilla:crop_drops

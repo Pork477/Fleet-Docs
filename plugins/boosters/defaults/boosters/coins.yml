@@ -1,0 +1,11 @@
+id: coins
+display-name: "&eCoins Booster"
+icon: GOLD_NUGGET
+multiplier: 2.0
+length-seconds: 600
+audience: GLOBAL
+bossbar:
+  color: YELLOW
+  style: SEGMENTED_10
+hooks:
+  - fleetcoins:all

@@ -1,0 +1,30 @@
+enabled: false
+
+# Create a Discord application/bot, invite it with permission to Send Messages
+# in the target channel, then put the bot token and channel ID here.
+bot-token: ''
+channel-id: ''
+
+# Choose which booster audiences announce to Discord.
+announce-audiences:
+  - GLOBAL
+  - TEAM
+  - PERSONAL
+
+message:
+  # Optional plain text above the embed. Supports placeholders below.
+  content: ""
+  # Optional role ID to mention when a booster starts.
+  role-mention-id: ""
+  embed:
+    enabled: true
+    color: 3447003
+    title: "{booster_name} Started"
+    description: "{activator} started a {multiplier_percent} {booster_name} for {audience}."
+    thumbnail-url: ""
+    image-url: ""
+    footer: "FleetBoosters - Ends in {duration}"
+
+# Placeholders:
+# {active_id}, {booster}, {booster_name}, {activator}, {audience},
+# {duration}, {remaining}, {multiplier}, {multiplier_percent}

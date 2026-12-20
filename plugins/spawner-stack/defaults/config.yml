@@ -1,0 +1,173 @@
+# FleetSpawners configuration
+# Color codes use &. Example: &a = green, &c = red, &7 = gray.
+#
+# Performance tips:
+# - Lower radiuses and higher check intervals are better for large servers.
+# - Mob stacks are intentionally not saved to disk. After a restart, nearby mobs
+#   will naturally restack again when players load the area.
+
+settings:
+  # Custom spawner stacking.
+  # A placed spawner merges into a nearby matching spawner within this block radius.
+  stack-radius: 5
+
+  # Maximum spawners allowed in one stacked spawner block.
+  max-stack-size: 256
+
+  # How often hover holograms update. 1 = instant but more work, 5 = lighter.
+  hologram-check-ticks: 1
+
+  # How far away players can look at a spawner/mob stack to see its hologram.
+  hologram-view-distance: 7
+
+spawners:
+  owner-protection:
+    # If true, only the player who placed a stacked spawner can add, remove, or break it.
+    enabled: true
+
+    # If true, players with fleetspawners.admin can modify any stacked spawner.
+    admin-bypass: true
+
+holograms:
+  spawners:
+    enabled: true
+    format: "&ex%amount% &d%type% &espawners"
+  mobs:
+    enabled: true
+    format: "&ex%amount% &d%type%"
+
+mob-stacking:
+  # Master toggle for mob stacking.
+  enabled: true
+
+  # Matching mobs within this many blocks can stack.
+  radius: 6
+
+  # Maximum mobs in one stack.
+  max-stack-size: 250
+
+  # How often active areas are scanned for mobs to stack.
+  # 20 ticks = 1 second. 40 is a good public-server default.
+  check-interval-ticks: 40
+
+  # Mobs only stack when at least one player is this close.
+  # This prevents stacking work in unloaded/empty areas.
+  player-activation-range: 48
+
+  # Scan radius around each online player is radius * this number.
+  # Larger values stack more mobs but cost more CPU.
+  scan-radius-multiplier: 3.0
+
+  # Safety switches. Defaults avoid stacking special/personal mobs.
+  stack-named-mobs: false
+  stack-tamed-mobs: false
+  stack-leashed-mobs: false
+  stack-vehicles-or-passengers: false
+
+  # EntityType names that should never stack.
+  # Useful examples: VILLAGER, WANDERING_TRADER, IRON_GOLEM, WARDEN
+  excluded-types:
+    - VILLAGER
+    - WANDERING_TRADER
+
+messages:
+  prefix: "&8[&aFleetSpawners&8] "
+  no-permission: "&cYou do not have permission."
+  player-not-found: "&cThat player is not online."
+  invalid-type: "&cUnknown spawner type."
+  invalid-amount: "&cAmount must be a positive number."
+  give-success: "&aGave &e%amount%x %type% &aspawner(s) to &e%player%&a."
+  received: "&aYou received &e%amount%x %type% &aspawner(s)."
+  only-players: "&cOnly players can use that command."
+  no-spawners-in-hand: "&cHold matching custom spawners first."
+  stack-full: "&cThat spawner stack is already full."
+  not-owner: "&cOnly the owner can modify this spawner."
+  added: "&aAdded &e%amount% &aspawner(s)."
+  removed: "&aRemoved &e%amount% &aspawner(s)."
+
+items:
+  spawner-name: "&e%amount%x &d%type% &espawners"
+  spawner-lore:
+    - "&7Place to generate %amount% mobs."
+
+gui:
+  main-title: "&eStacked &d%type% &espawner"
+  edit-title: "&eEdit &d%type% &estack"
+
+# Optional custom player-head texture hashes for mobs without vanilla skull items.
+# Add more as ENTITY_TYPE: texture_hash when you want exact mob heads.
+mob-head-textures:
+  ALLAY: "beea845cc0b58ff763decffe11cd1c845c5d09c3b04fe80b0663da5c7c699eb3"
+  ARMADILLO: "c9c1e96ce985725e22ed6ccf0f4c4810c729a2538b97bda06faeb3b92799c878"
+  AXOLOTL: "e8a8a2d7ccf0c3746e23ab5491070e0923f05b235f9a2f5d53d384353853bddc"
+  BAT: "f8c32b88443a29b55f167ff54af425c147afa5febf630f1a5d408908d1df5b7f"
+  BEE: "67cc18d2fa7c7a0e6b4eb824a7e6b8531bf322a659a5cbad583e50149f3b05c5"
+  BLAZE: "3d2a5b4b109bd788edba0171d0aab8a55305ac2f56184df70a319cd488a36c3e"
+  BOGGED: "483474a813a0389e52fc5aebd5e69e09a7254164288153b13bd05963bf239611"
+  BREEZE: "a275728af7e6a29c88125b675a39d88ae9919bb61fdc200337fed6ab0c49d65c"
+  CAMEL: "3642c9f71131b5df4a8c21c8c6f10684f22abafb8cd68a1d55ac4bf263a53a31"
+  CAT: "2390047dc2014b33dfaa8913c2f9f0d0cb00af84b3c7e5d338673f7a55d5f749"
+  CAVE_SPIDER: "41645dfd77d09923107b3496e94eeb5c30329f97efc96ed76e226e98224"
+  CHICKEN: "a911fcd8b226a98f8b6d605ff27a88ed97230bb71678e4a00669095d69d3f2b4"
+  COD: "4feeff4b7fcfce68b0f74df0db0ad0c01f7301d0c6d893699b402bd50bb376b0"
+  COW: "ad068885d2dfa3a309363af0a87dca6fbf629f713074f9686219d7ba7af7008d"
+  CREAKING: "c84cd8cf6416a7985857d0fef98a5e7108cd34de2692bc3e9c334383dc984f82"
+  DOLPHIN: "8e9688b950d880b55b7aa2cfcd76e5a0fa94aac6d16f78e833f7443ea29fed3"
+  DONKEY: "dfb6c3c052cf787d236a2915f8072b77c547497715d1d2f8cbc9d241d88a"
+  DROWNED: "c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051"
+  ELDER_GUARDIAN: "4340a268f25fd5cc276ca147a8446b2630a55867a2349f7ca107c26eb58991"
+  ENDERMAN: "7a59bb0a7a32965b3d90d8eafa899d1835f424509eadd4e6b709ada50b9cf"
+  ENDERMITE: "5a1a0831aa03afb4212adcbb24e5dfaa7f476a1173fce259ef75a85855"
+  EVOKER: "3433322e2ccbd9c55ef41d96f38dbc666c803045b24391ac9391dccad7cd"
+  FOX: "27464ca518b002fa99275d3c981fb19b41b445adb19e758430cb28d515600037"
+  FROG: "f2237ac7fe396daa5e3c7fa91c44cae8fbd9a19c2115f615edb4d01f445c303c"
+  GHAST: "de8a38e9afbd3da10d19b577c55c7bfd6b4f2e407e44d4017b23be9167abff02"
+  GLOW_SQUID: "e51ec3996fbcba0eb74c55a36a924ac0c0b15a75c8d82cd3e0e375b97e2b5fb5"
+  GOAT: "aae36512d9e4168fb22985fe9447d435c0e921acfa0fa86138f846551e7b4d82"
+  GUARDIAN: "18d2a7fea7f2e0d916c7c6d7914937bb8dd3fbfd7f9483a4a3912f5a0fc63d3"
+  HOGLIN: "7ad7b5aeb220c079e319cd70ac8800e80774a9313c22f38e77afb89999e6ec87"
+  HORSE: "7bb4b288991efb8ca0743beccef31258b31d39f24951efb1c9c18a417ba48f9"
+  HUSK: "9b9da6b8d06cd28d441398b96766c3b4f370de85c7898205e5c429f178a24597"
+  ILLUSIONER: "4639d325f4494258a473a93a3b47f34a0c51b3fceaf59fee87205a5e7ff31f68"
+  IRON_GOLEM: "89091d79ea0f59ef7ef94d7bba6e5f17f2f7d4572c44f90f76c4819a714"
+  LLAMA: "9f7d90b305aa64313c8d4404d8d652a96eba8a754b67f4347dcccdd5a6a63398"
+  MAGMA_CUBE: "38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429"
+  MOOSHROOM: "3d597f77cde32c9ac9b06f82fcf7c9cb500facc14bff166222b24be39962f0ef"
+  MULE: "a0486a742e7dda0bae61ce2f55fa13527f1c3b334c57c034bb4cf132fb5f5f"
+  OCELOT: "15852d265d960da3e06b8b3a91632253f4a107febfb7069c9e46e5f73a4de9b4"
+  PANDA: "ba6e3ad823f96d4a80a14556d8c9c7632163bbd2a876c0118b458925d87a5513"
+  PARROT: "2b94f236c4a642eb2bcdc3589b9c3c4a0b5bd5df9cd5d68f37f8c83f8e3f1"
+  PHANTOM: "adfe51801761660ebf6dae70e9cad588b2ef5e6cb2b3194d028a40ac0eebcdf5"
+  PIG: "ba18d4043cd6c903866788914fd534315281af9f259e34837e3e175e545c2ede"
+  PIGLIN_BRUTE: "3e300e9027349c4907497438bac29e3a4c87a848c50b34c21242727b57f4e1cf"
+  PILLAGER: "4aee6bb37cbfc92b0d86db5ada4790c64ff4468d68b84942fde04405e8ef5333"
+  POLAR_BEAR: "cd5d60a4d70ec136a658507ce82e3443cdaa3958d7fca3d9376517c7db4e695d"
+  PUFFERFISH: "17152876bc3a96dd2a2299245edb3beef647c8a56ac8853a687c3e7b5d8bb"
+  RABBIT: "ffecc6b5e6ea5ced74c46e7627be3f0826327fba26386c6cc7863372e9bc"
+  RAVAGER: "5c73e16fa2926899cf18434360e2144f84ef1eb981f996148912148dd87e0b2a"
+  SALMON: "8aeb21a25e46806ce8537fbd6668281cf176ceafe95af90e94a5fd84924878"
+  SHEEP: "e068d332aabe9b87740b3fadf5572452bef679f7aa57e8ec1e017678971ae807"
+  SHULKER: "f2c642cfe33814767d692d27599c8bef4f5a306fc210d4b50a580b7040f02b18"
+  SILVERFISH: "a28e10609c7449fc7abc832b30caa4a0cd9de6f2586097c96c1c8c6e5c9508f7"
+  SLIME: "6061f98aaff1e406e06f6f13ffe06005873f3d1eaddb1b59e19dda0ed9ffb270"
+  SNIFFER: "3d6c9f43510cb90d24493e07b7cf8ca9f54132d09a257f20b7048022e3b1b707"
+  SNOW_GOLEM: "e6f20aec528c3968dd8164f9d9336b081b3a2c7ecf189cf73df6f925e5a4ed14"
+  SPIDER: "7388173f4f82a14153e086bf137907256e512b21731f0470047bf2d453545d21"
+  SQUID: "d8705624daa2956aa45956c81bab5f4fdb2c74a596051e24192039aea3a8b8"
+  STRAY: "78ddf76e555dd5c4aa8a0a5fc584520cd63d489c253de969f7f22f85a9a2d56"
+  STRIDER: "406b3ae64ff87afc9ac9e3967031fadbbcd661426060ae1ffc2a52a5417c95b9"
+  TADPOLE: "b23ebf26b7a441e10a86fb5c2a5f3b519258a5c5dddd6a1a75549f517332815b"
+  TRADER_LLAMA: "8424780b3c5c5351cf49fb5bf41fcb289491df6c430683c84d7846188db4f84d"
+  TROPICAL_FISH: "3b049a69ad2b4d8a5daab8372ee912c728ac809f8fd410cbe7a0b80546de98cb"
+  TURTLE: "8fa552139966c5fac1b98061ce23fc0ddef058c163142dd6d1c768cd2da207c2"
+  VEX: "77d36eb1dffc6d1533178de865b4bd2f98dc92c60dd936c5624d75883b4591d6"
+  VILLAGER: "822d8e751c8f2fd4c8942c44bdb2f5ca4d8ae8e575ed3eb34c18a86e93b"
+  VINDICATOR: "4f6fb89d1c631bd7e79fe185ba1a6705425f5c31a5ff626521e395d4a6f7e2"
+  WANDERING_TRADER: "499d585a9abf59fae277bb684d24070cef21e35609a3e18a9bd5dcf73a46ab93"
+  WARDEN: "cf6481c7c435c34f21dff1043a4c7034c445a383a5435fa1f2a503a348afd62f"
+  WITCH: "baf818b04d6ae98a69ad8d9463d8d0379921d3eb79222e1c6272f65372d80775"
+  WITHER: "63b6bb53e33db2c19ae88b5ce7e24e8b5f3137c411b4f704f0aebd5deee15694"
+  WOLF: "17ddc51faebda8a8e9101a900e1aef337819a8d0e3e915660f6f37df9a398a49"
+  ZOGLIN: "e67e18602e03035ad68967ce090235d8996663fb9ea47578d3a7ebbc42a5ccf9"
+  ZOMBIE_HORSE: "f896a1dbde1a19540ce7336c6c94f59652aa98bb1068b2ef8c8fa6ef85804f57"
+  ZOMBIE_VILLAGER: "5de1fbe711a6812e53fd56280a8f7d9c3a5c9506678fdef8893418b0efac590a"

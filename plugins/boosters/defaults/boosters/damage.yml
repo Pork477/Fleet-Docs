@@ -1,0 +1,11 @@
+id: damage
+display-name: "&cDamage Booster"
+icon: DIAMOND_AXE
+multiplier: 1.5
+length-seconds: 300
+audience: GLOBAL
+bossbar:
+  color: RED
+  style: SOLID
+hooks:
+  - vanilla:damage

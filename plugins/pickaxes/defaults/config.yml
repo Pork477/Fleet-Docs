@@ -1,0 +1,241 @@
+# ============================================================
+#                     FLEET PICKAXES
+# ============================================================
+# Use /pickaxe reload after editing. Currency mode and autosave
+# interval take effect after a server restart.
+
+settings:
+  particles: true
+  sounds: true
+  auto-save-interval: 300
+  # Empty allows all worlds. Otherwise list Bukkit world names.
+  allowed-worlds: []
+  collect-drops: true
+  # Tracks eligible blocks players place after installation.
+  # Set false for mines where eligible blocks are deliberately player-placed.
+  ignore-placed-blocks: true
+  max-enchant-radius: 8
+  max-blocks-per-swing: 96
+  max-items-per-drop: 64
+
+currency:
+  # auto: use HarvesterHoe when installed, otherwise use a local balance.
+  # shared: require HarvesterHoe and hold earnings while its wallet is unavailable.
+  # local: use Fleet Pickaxes' own wallet even when HarvesterHoe is installed.
+  mode: auto
+  display-name: 'XP'
+
+item:
+  # Netherite defaults to diamond on versions without Netherite.
+  material: NETHERITE_PICKAXE
+  display-name: '&6&lFLEET PICKAXE'
+  glint: true
+  unbreakable: true
+  # custom-model-data: 1001
+
+gui:
+  enchantments-title: "&0&l⚒ &8Enchantments"
+
+enchant-tuning:
+  fortune-percent-per-level: 25
+  xp-boost-percent-per-level: 25
+  cultivator-bonus-xp-per-level: 2
+  divine-mining-multiplier-per-level: 1
+  trench-percent-per-level: 5
+  trench-max-percent: 12
+  air-strike-percent-per-level: 2
+  air-strike-max-percent: 10
+  air-strike-radius-per-level: 3
+  tnt-percent-per-level: 3
+  tnt-max-percent: 12
+  tnt-blast-radius: 3
+  bountiful-percent-per-level: 10
+  bountiful-max-percent: 30
+  double-drop-percent-per-level: 5
+  double-drop-max-percent: 30
+  transmute-percent-per-level: 2
+  transmute-max-percent: 20
+  transmute-extra-tier-every: 10
+  transmute-max-tiers: 4
+  # Ordered from lowest to highest. Use | for a version-dependent material fallback.
+  transmute-rewards:
+    - COAL
+    - QUARTZ
+    - 'RAW_COPPER|GOLD_NUGGET'
+    - 'RAW_IRON|IRON_INGOT'
+    - 'RAW_GOLD|GOLD_INGOT'
+    - REDSTONE
+    - 'LAPIS_LAZULI|GOLD_INGOT'
+    - DIAMOND
+    - EMERALD
+    - 'ANCIENT_DEBRIS|DIAMOND_BLOCK'
+  haste-efficiency-per-level: 1
+  haste-max-efficiency: 10
+
+# Eligible mining blocks. Materials absent on a server version are skipped.
+# Set enabled: false to disable a default, or add an entry for another block.
+# ore determines TNT eligibility. rare enables Cultivator's extra XP.
+# tier is the zero-based index in transmute-rewards.
+block-progression:
+  STONE: {xp-per-block: 2}
+  COBBLESTONE: {xp-per-block: 1}
+  DEEPSLATE: {xp-per-block: 3}
+  COBBLED_DEEPSLATE: {xp-per-block: 2}
+  GRANITE: {xp-per-block: 2}
+  DIORITE: {xp-per-block: 2}
+  ANDESITE: {xp-per-block: 2}
+  TUFF: {xp-per-block: 2}
+  NETHERRACK: {xp-per-block: 1}
+  BASALT: {xp-per-block: 2}
+  BLACKSTONE: {xp-per-block: 2}
+  ENDER_STONE: {xp-per-block: 3}
+  END_STONE: {xp-per-block: 3}
+  OBSIDIAN: {xp-per-block: 6}
+  COAL_ORE: {xp-per-block: 4, ore: true, tier: 0}
+  DEEPSLATE_COAL_ORE: {xp-per-block: 5, ore: true, tier: 0}
+  NETHER_QUARTZ_ORE: {xp-per-block: 5, ore: true, tier: 1}
+  QUARTZ_ORE: {xp-per-block: 5, ore: true, tier: 1}
+  COPPER_ORE: {xp-per-block: 5, ore: true, tier: 2}
+  DEEPSLATE_COPPER_ORE: {xp-per-block: 6, ore: true, tier: 2}
+  IRON_ORE: {xp-per-block: 6, ore: true, tier: 3}
+  DEEPSLATE_IRON_ORE: {xp-per-block: 7, ore: true, tier: 3}
+  NETHER_GOLD_ORE: {xp-per-block: 6, ore: true, tier: 4}
+  GOLD_ORE: {xp-per-block: 8, ore: true, tier: 4}
+  DEEPSLATE_GOLD_ORE: {xp-per-block: 9, ore: true, tier: 4}
+  REDSTONE_ORE: {xp-per-block: 7, ore: true, tier: 5}
+  GLOWING_REDSTONE_ORE: {xp-per-block: 7, ore: true, tier: 5}
+  DEEPSLATE_REDSTONE_ORE: {xp-per-block: 8, ore: true, tier: 5}
+  LAPIS_ORE: {xp-per-block: 8, ore: true, tier: 6}
+  DEEPSLATE_LAPIS_ORE: {xp-per-block: 9, ore: true, tier: 6}
+  DIAMOND_ORE: {xp-per-block: 12, ore: true, tier: 7, rare: true}
+  DEEPSLATE_DIAMOND_ORE: {xp-per-block: 14, ore: true, tier: 7, rare: true}
+  EMERALD_ORE: {xp-per-block: 14, ore: true, tier: 8, rare: true}
+  DEEPSLATE_EMERALD_ORE: {xp-per-block: 16, ore: true, tier: 8, rare: true}
+  ANCIENT_DEBRIS: {xp-per-block: 20, ore: true, tier: 9, rare: true}
+
+# The 16 enchantments use the same purchase curve and slots as Fleet Harvester Hoes.
+# Optional overrides on each enchant: enabled, max-level, display-name, description, head-value.
+# Finder commands run as console and accept {player} and {level}. Use '' to disable their reward.
+enchantments:
+  area-mining:
+    base-cost: 200
+    cost-multiplier: 2.0
+
+  fortune:
+    base-cost: 300
+    cost-multiplier: 2.2
+
+  xp-boost:
+    base-cost: 150
+    cost-multiplier: 2.0
+
+  haste:
+    base-cost: 250
+    cost-multiplier: 1.8
+
+  key-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    key-chance: 5
+    key-max-chance: 25
+    key-command: 'give {player} tripwire_hook 1'
+
+  money-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    money-chance: 5
+    money-max-chance: 25
+    money-command: 'eco give {player} 100'
+
+  air-strike:
+    base-cost: 1200
+    cost-multiplier: 2.8
+
+  tnt-enchant:
+    base-cost: 800
+    cost-multiplier: 2.3
+
+  trench:
+    base-cost: 1000
+    cost-multiplier: 2.6
+
+  bountiful:
+    base-cost: 700
+    cost-multiplier: 2.4
+
+  cultivator:
+    base-cost: 400
+    cost-multiplier: 2.1
+
+  divine-mining:
+    base-cost: 5000
+    cost-multiplier: 3.0
+
+  double-drop:
+    base-cost: 600
+    cost-multiplier: 2.3
+
+  transmute:
+    base-cost: 900
+    cost-multiplier: 2.5
+
+  spawner-finder:
+    base-cost: 750
+    cost-multiplier: 2.6
+    spawner-chance: 3
+    spawner-max-chance: 15
+    # Example with a spawner plugin: givespawner {player} ZOMBIE 1
+    spawner-command: 'give {player} minecraft:spawner 1'
+    spawner-command-legacy: 'give {player} minecraft:mob_spawner 1'
+
+  auto-sell:
+    base-cost: 250000
+    cost-multiplier: 1.0
+    max-level: 1
+
+# Prices are per dropped item. Items without a price still drop normally.
+auto-sell:
+  prices:
+    COBBLESTONE: 0.15
+    COBBLED_DEEPSLATE: 0.20
+    STONE: 0.20
+    COAL: 1.5
+    QUARTZ: 2.0
+    RAW_COPPER: 2.0
+    RAW_IRON: 3.0
+    IRON_ORE: 3.0
+    RAW_GOLD: 4.0
+    GOLD_ORE: 4.0
+    GOLD_NUGGET: 0.5
+    REDSTONE: 2.0
+    LAPIS_LAZULI: 2.5
+    INK_SACK: 2.5
+    DIAMOND: 12.0
+    EMERALD: 15.0
+    ANCIENT_DEBRIS: 25.0
+
+messages:
+  no-permission: '&cYou do not have permission to use this!'
+  must-hold-pickaxe: '&cYou must be holding your Fleet Pickaxe!'
+  receive-pickaxe: '&6&l⛏ You received a Fleet Pickaxe!'
+  receive-pickaxe-from-admin: '&6&l⛏ You received a Fleet Pickaxe from an admin!'
+  give-pickaxe-to: '&aGave a Fleet Pickaxe to &e{player}&a.'
+  inventory-full: '&c&lInventory full! &cSome drops fell on the ground.'
+  config-reloaded: '&aFleet Pickaxes config reloaded.'
+  progress-reset: '&cYour Fleet Pickaxes mining progress has been reset by an admin.'
+  air-strike-fired: '&c&lAIR STRIKE! &7Radius {radius} cleared!'
+  trench-fired: '&b&lTRENCH! &78×8 mining trench triggered!'
+  bountiful-fired: '&6&lBOUNTIFUL! &7Double drops this swing!'
+  tnt-fired: '&c&lTNT! &7Nearby ores caught in the blast!'
+  transmute-fired: '&d&lTRANSMUTE! &7Upgraded &f{amount}&7 drop stack(s).'
+  key-found: '&6&lKEY FOUND! &7Lucky mining reward!'
+  money-found: '&a&lMONEY FOUND! &7Economy reward triggered!'
+  spawner-found: '&5&lSPAWNER FOUND! &7Lucky mining reward!'
+  auto-sell-actionbar: '&a&lAUTO-SELL &8» &a+{currency}'
+  xp-actionbar: '&6⛏ &e+{amount} &6XP{level-suffix}'
+  xp-level-suffix: ' &8» &7Pickaxe Lv &6{level}'
+  upgrade-success: '&a{enchant} &aupgraded to Level &6{level}&a! &8(-{amount} {currency})'
+  upgrade-too-expensive: '&cNeed &e{amount} {currency}&c. You have &e{available}&c.'
+  upgrade-unknown: '&cUnknown enchantment.'
+  currency-unavailable: '&cThe shared enchantment balance is currently unavailable.'
+  balance-set: '&a{player} has &e{amount} {currency} &aavailable.'

@@ -1,0 +1,11 @@
+id: flight
+display-name: "&bFlight Booster"
+icon: ELYTRA
+multiplier: 1.0
+length-seconds: 300
+audience: PERSONAL
+bossbar:
+  color: BLUE
+  style: SEGMENTED_6
+hooks:
+  - vanilla:flight

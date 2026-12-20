@@ -1,0 +1,78 @@
+# Set an installed integration to false to disable its pet bonuses.
+# Command perks are reusable templates managed in /pets admin.
+# Each template accepts name, equip, interval, seconds and unequip.
+integrations:
+  FleetSellPortals: true
+  FleetsIslandMines: true
+  HarvesterHoe: true
+  FleetGenerators: true
+  Vault: true
+  PlayerPoints: true
+  AuraSkills: true
+  mcMMO: true
+  TokenManager: true
+  Jobs: true
+  EcoSkills: true
+  SuperiorSkyblock2: true
+  uSkyBlock: true
+  ASkyBlock: true
+  BentoBox: true
+  TokenEnchant: true
+  Factions: true
+  Essentials: true
+command-perks: {}
+
+# Example reusable perk. Uncomment under command-perks (replace {} above):
+#   island-greeting:
+#     name: Island greeting
+#     equip: "say {player} equipped a tier {tier} {pet}"
+#     interval: ""
+#     seconds: 60
+#     unequip: ""
+
+# Commands executed by enabled reward integrations after a monster kill.
+# Keep {player} and {amount}. Use the console command without a leading slash.
+reward-commands:
+  points: 'points give {player} {amount}'
+  fighting-xp: 'sk xp add {player} fighting {amount} true'
+  swords-xp: 'mcmmo:addxp {player} swords {amount}'
+  tokens: 'tm add {player} {amount}'
+  hunter-xp: 'jobs grantxp {player} Hunter {amount}'
+  combat-xp: 'ecoskills give {player} combat {amount}'
+  prison-tokens: 'tokenenchant:te add {player} {amount}'
+
+# Per-pet YAML keys (set on the species, not in this file):
+# portal-sale = % sale value (FleetSellPortals)
+# mine-xp = XP per interior block (FleetsIslandMines)
+# hoe-xp = % hoe XP (HarvesterHoe)
+# generator-speed = % generation speed (FleetGenerators)
+# xp-percent = % vanilla XP (built in)
+# kill-coins = coins per monster (Vault)
+# points = points per monster (PlayerPoints)
+# fighting-xp = fighting XP per monster (AuraSkills)
+# swords-xp = swords XP per monster (mcMMO)
+# tokens = tokens per monster (TokenManager)
+# hunter-xp = Hunter job XP per monster (Jobs)
+# combat-xp = combat XP per monster (EcoSkills)
+# island-home = island home access (BentoBox)
+# prison-tokens = enchant tokens per monster (TokenEnchant)
+# faction-flight = faction flight access (Factions)
+# workbench = portable workbench access (Essentials)
+
+# Additional per-pet bonuses. Percent values scale with tier.
+# monster-damage = % more damage to monsters
+# monster-defense = % less damage from monsters
+# fall-resistance = % less damage from falls
+# fire-resistance = % less damage from fire and lava
+# hunger-saving = % chance to save food points
+# healing-boost = % more health restored
+# fishing-xp = % more XP from fishing
+# durability-saving = % chance to prevent durability loss
+# mining-xp = % more XP from breaking blocks
+# Set a permission perk to 1 to enable it while equipped.
+# superior-members = island members menu (SuperiorSkyblock2)
+# superior-chat-color = colored island chat (SuperiorSkyblock2)
+# usb-home = island home teleport (uSkyBlock)
+# askyblock-name = island renaming (ASkyBlock)
+# ender-chest = portable ender chest (Essentials)
+# hat = /hat (Essentials)

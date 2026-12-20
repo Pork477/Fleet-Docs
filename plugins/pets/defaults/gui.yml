@@ -1,0 +1,231 @@
+# One section per screen. & codes color titles, names and lore.
+# Slots are numbered from 0 at the top left. Each row adds 9.
+# Layout lists the ORIGINAL slot shown at each position, left to right.
+# Reorder the numbers to move items and their left/right/shift-click actions.
+# Append rows of -1 to add space, or omit slots to hide them. Use 9–54 entries.
+# Under items, use an ORIGINAL slot number. material, name and lore are optional.
+# {name} keeps the dynamic name; a lore line '{lore}' inserts the dynamic lore.
+# The title placeholder {title} preserves dynamic pet, egg and player names.
+menus:
+  # Equipped pets occupy 2–6, stored pets 9–44, collection 46, sort 47, bin 51 and fusion 52.
+  companion-collection:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items:
+      '52':
+        material: BEACON
+        name: '&dFusion'
+        lore: ['{lore}']
+  # Eligible keepers fill slots 9–44. The selected keeper gains a tier.
+  pet-fusion:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Pick a pet from slots 9–44 to review its removal.
+  pet-bin:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Slot 2 shows the keeper, 4 the recipe, 6 the ingredient hint. Duplicates fill 9–44.
+  fusion-choose-a-duplicate:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Keeper 13, result 22, consumed duplicate 31. Left panels cancel; right panels confirm.
+  fusion-preview:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44
+    ]
+    items: {}
+  # 22 pet, 31 removal summary. Red panes cancel; green panes confirm.
+  discard-preview:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44
+    ]
+    items: {}
+  # 4 create pet, 46 egg pools, 47 delivery, 51 limits, 52 reload.
+  pet-templates:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # 4 template preview, 10 display name, 12 head, 16 perks.
+  edit-pet:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # 4 preview; presets in rows 2–3. Slot 31 accepts a custom texture.
+  choose-a-head:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35
+    ]
+    items: {}
+  # 11–14 Fleet presets, 20 onward installed integrations, 46 permissions, 52 custom perk.
+  perk-connections:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # 12 add permission, 14 remove permission.
+  workshop-permissions:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # 4 name, 10 equip command, 12 timed command, 14 unequip command, 16 interval, 22 apply.
+  edit-command-perk:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # 12 edit an existing pool, 14 create a pool.
+  workshop-egg-pools:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # Pet icons show their current weights. Each icon opens its weight prompt.
+  egg-pool:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # 11 storage, 13 equipped slots, 15 maximum tier.
+  workshop-limits:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # 12 give a pet, 14 give eggs.
+  workshop-delivery:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26
+    ]
+    items: {}
+  # Select a permission to remove from this pet.
+  remove-permission:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Select a pool by its ID.
+  choose-an-egg:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Select an online player by their head.
+  choose-recipient:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
+  # Select the pet or egg to give to the chosen player.
+  reward-for:
+    title: '&8{title}'
+    layout: [
+       0,  1,  2,  3,  4,  5,  6,  7,  8,
+       9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23, 24, 25, 26,
+      27, 28, 29, 30, 31, 32, 33, 34, 35,
+      36, 37, 38, 39, 40, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53
+    ]
+    items: {}
