@@ -1,0 +1,343 @@
+# FleetGenerators
+# Minecraft 1.14-26.2 Spigot/Paper generator plugin.
+#
+# Admin command:
+# /fleetgenerators give <player> <generator-id> [level] [amount]
+#
+# Quick setup:
+# 1. Edit rewards first. Rewards decide what command runs, how much is stored,
+#    and how fast each generator level produces.
+# 2. Edit generators second. Generators decide the block/item look, max level,
+#    upgrade cost, and which reward they use.
+# 3. If this is a SkyBlock server, turn on skyblock.enabled and choose a hook
+#    or leave preferred-hook as auto.
+#
+# Common reward commands:
+# EssentialsX/Vault money: "eco give {player} {amount}"
+# The New Economy: "money give {player} {amount}"
+# TokenManager: "tokens add {player} {amount}"
+# PlayerPoints: "points give {player} {amount}"
+# ExcellentCrates keys: "excellentcrates key give {player} vote {amount}"
+# SilkSpawners: "ss give {player} zombie {amount}"
+#
+# Most text sections support:
+# {player}, {type}, {display}, {level}, {max_level}, {amount}, {pending},
+# {reward}, {interval}
+#
+# Extra placeholders:
+# Holograms also support {time}.
+# GUI upgrade items also support {upgrade_cost}.
+# Reward commands support {player}, {type}, {display}, {level}, {amount},
+# {pending}, {reward}, and {interval}.
+
+settings:
+  # Maximum stored generations before the generator pauses.
+  # Example: if amount is 250 and max-pending-rewards is 100,
+  # the generator can store 25,000 money before it stops.
+  max-pending-rewards: 2304
+
+  # How often generators.yml and pending-returns.yml save automatically.
+  save-minutes: 5
+
+  # Permission nodes:
+  # fleetgenerators.place
+  # fleetgenerators.break
+  require-place-permission: true
+  require-break-permission: true
+
+skyblock:
+  # When true, players can only place generators on islands they own or belong to.
+  # Supported hooks: auto, SuperiorSkyblock2, BentoBox, IridiumSkyblock,
+  # ASkyBlock, uSkyBlock, FabledSkyBlock.
+  enabled: false
+  preferred-hook: auto
+
+  # Backup cleanup for islands deleted while no supported delete event is fired.
+  # The plugin also listens to supported island delete/reset events for instant returns.
+  deleted-island-check-seconds: 60
+
+  # If an island is deleted, return every generator item to its owner.
+  # Online owners get items instantly. Offline owners receive them when they join.
+  return-generators-on-deleted-islands: true
+
+messages:
+  prefix: "&6&lFleetGenerators &8> &r"
+  reloaded: "&aConfiguration reloaded."
+  unknown-type: "&cUnknown generator type: &f{type}"
+  give-usage: "&cUsage: /fleetgenerators give <player> <generator> [level] [amount]"
+  given: "&aGave &f{amount}x &r{display} &7(Level {level}) &ato &f{player}&a."
+  placed: "&aPlaced a &r{display}&a."
+  no-permission-place: "&cYou do not have permission to place generators."
+  no-permission-break: "&cYou do not have permission to break generators."
+  withdrawn: "&aCollected &f{amount} {reward}&a."
+  nothing-to-withdraw: "&cThis generator has nothing stored yet."
+  upgraded: "&aUpgraded this generator to level &f{level} &afor &f${cost}&a."
+  max-level: "&cThis generator is already max level."
+  full: "&cThis generator is full. Collect rewards to resume generation."
+  area-not-empty: "&cThere is not enough empty space to place that generator."
+  skyblock-only-islands: "&cYou can only place generators on your SkyBlock island."
+  skyblock-not-member: "&cYou can only place generators on islands you own or are a member of."
+  not-generator-owner: "&cOnly the owner of this generator can open it."
+  island-deleted-return: "&eSince your island was deleted, you got back &f{amount} &egenerator(s)."
+  economy-missing: "&cVault economy was not found, so upgrades cannot charge money."
+  not-enough-money: "&cYou need &f${cost} &cto upgrade this generator."
+  upgrade-failed: "&cThe upgrade payment failed. Try again."
+
+gui:
+  # Inventory sizes must be 9, 18, 27, 36, 45, or 54.
+  title: "&8{display} &7- Level {level}"
+  size: 27
+
+  # Empty slots are filled first, then design panes replace selected slots.
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    lore: []
+
+  design:
+    primary-slots: [0, 2, 4, 6, 8, 18, 20, 22, 24, 26]
+    secondary-slots: [1, 3, 5, 7, 9, 17, 19, 21, 23, 25]
+    primary-pane:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: " "
+      lore: []
+    secondary-pane:
+      material: MAGENTA_STAINED_GLASS_PANE
+      name: " "
+      lore: []
+
+  info-slot: 10
+  withdraw-slot: 12
+  upgrade-slot: 14
+  delete-slot: 16
+
+  items:
+    info:
+      material: BOOK
+      name: "&eGenerator Info"
+      lore:
+        - "&7Type: &f{display}"
+        - "&7Owner: &f{player}"
+        - "&7Level: &f{level}&7/&f{max_level}"
+        - "&7Generates every: &f{interval}s"
+        - "&7Each generation: &f{amount} {reward}"
+        - "&7Stored now: &f{pending} {reward}"
+    withdraw:
+      material: CHEST_MINECART
+      name: "&aCollect Rewards"
+      lore:
+        - "&7Stored: &f{pending} {reward}"
+        - "&7Click to collect what"
+        - "&7this generator has saved."
+    upgrade:
+      material: EXPERIENCE_BOTTLE
+      name: "&dUpgrade Generator"
+      lore:
+        - "&7Current level: &f{level}&7/&f{max_level}"
+        - "&7Cost: &a${upgrade_cost}"
+        - "&7Next levels generate"
+        - "&7more rewards faster."
+        - ""
+        - "&dClick to upgrade."
+    delete:
+      material: BARRIER
+      name: "&cDelete Generator"
+      lore:
+        - "&7Removes this generator"
+        - "&7and gives the item back."
+
+generator-item:
+  name: "&e&l{display}"
+  lore:
+    - "&7Place this block to create"
+    - "&7a &f{display}&7 generator."
+    - ""
+    - "&eLevel: &f{level}"
+    - "&eReward: &f{amount} {reward}"
+    - "&eEvery: &f{interval}s"
+
+hologram:
+  # Higher vertical-offset moves the whole hologram up.
+  # line-spacing controls the distance between text lines.
+  line-spacing: 0.28
+  vertical-offset: 2.35
+  lines:
+    - "&e&l{display}"
+    - "&f((Right-Click to manage))"
+    - "&fLevel &b{level}&7/&b{max_level}"
+    - "&fStored &b{pending} {reward}"
+    - "&fNext generation &b{time}"
+
+# Rewards are reusable. Multiple generators can use the same reward.
+#
+# base-amount:
+#   How much one generation is worth at level 1.
+#
+# base-interval-seconds:
+#   How many seconds level 1 waits between generations.
+#
+# level-amount-multiplier:
+#   Used when a level is not listed in level-amounts.
+#   1.20 means +20% per level.
+#
+# level-interval-multiplier:
+#   Used when a level is not listed in level-interval-seconds.
+#   0.95 means the timer becomes 5% faster per level.
+#
+# level-amounts and level-interval-seconds:
+#   Optional exact per-level overrides. Exact values always beat multipliers.
+rewards:
+  money:
+    display-name: "&aMoney"
+    reward-name: "money"
+    command: "eco give {player} {amount}"
+    base-amount: 250
+    base-interval-seconds: 60
+    level-amount-multiplier: 1.20
+    level-interval-multiplier: 0.95
+    level-amounts:
+      1: 250
+      2: 325
+      3: 425
+    level-interval-seconds:
+      1: 60
+      2: 55
+      3: 50
+
+  tokens:
+    display-name: "&eTokens"
+    reward-name: "tokens"
+    command: "tokens add {player} {amount}"
+    base-amount: 10
+    base-interval-seconds: 120
+    level-amount-multiplier: 1.25
+    level-interval-multiplier: 0.94
+    level-amounts:
+      1: 10
+      2: 15
+      3: 22
+    level-interval-seconds:
+      1: 120
+      2: 110
+      3: 100
+
+  points:
+    display-name: "&bPoints"
+    reward-name: "points"
+    command: "points give {player} {amount}"
+    base-amount: 5
+    base-interval-seconds: 180
+    level-amount-multiplier: 1.15
+    level-interval-multiplier: 0.96
+    level-amounts:
+      1: 5
+      2: 7
+      3: 10
+    level-interval-seconds:
+      1: 180
+      2: 165
+      3: 150
+
+  zombie_spawner:
+    display-name: "&dZombie Spawner"
+    reward-name: "spawners"
+    command: "ss give {player} zombie {amount}"
+    base-amount: 1
+    base-interval-seconds: 600
+    level-amount-multiplier: 1.00
+    level-interval-multiplier: 0.90
+    level-amounts:
+      1: 1
+      2: 1
+      3: 2
+    level-interval-seconds:
+      1: 600
+      2: 540
+      3: 480
+
+# Generators decide the physical/item appearance and upgrade pricing.
+#
+# reward:
+#   The reward id from the rewards section above.
+#
+# item-material:
+#   The material of the item given by /fleetgenerators give.
+#
+# top-material:
+#   The block placed in the middle of the generator structure.
+#
+# starting-level:
+#   Default level when an admin gives the generator without typing a level.
+#
+# max-level:
+#   Highest level the upgrade button can reach.
+#
+# upgrade.base-cost:
+#   Cost to upgrade from level 1 to level 2 when no exact cost is listed.
+#
+# upgrade.cost-multiplier:
+#   Used when a target level is not listed in upgrade.costs.
+#   Example: base-cost 1000 and multiplier 1.45 makes later levels more expensive.
+#
+# upgrade.costs:
+#   Optional exact costs by the level the player is upgrading TO.
+generators:
+  money:
+    display-name: "&a&lMoney Generator"
+    reward: money
+    item-material: EMERALD_BLOCK
+    top-material: EMERALD_BLOCK
+    starting-level: 1
+    max-level: 10
+    upgrade:
+      base-cost: 1000
+      cost-multiplier: 1.45
+      costs:
+        2: 1000
+        3: 1750
+        4: 3000
+
+  token:
+    display-name: "&e&lToken Generator"
+    reward: tokens
+    item-material: GOLD_BLOCK
+    top-material: GOLD_BLOCK
+    starting-level: 1
+    max-level: 10
+    upgrade:
+      base-cost: 750
+      cost-multiplier: 1.40
+      costs:
+        2: 750
+        3: 1250
+        4: 2200
+
+  points:
+    display-name: "&b&lPoints Generator"
+    reward: points
+    item-material: DIAMOND_BLOCK
+    top-material: DIAMOND_BLOCK
+    starting-level: 1
+    max-level: 10
+    upgrade:
+      base-cost: 900
+      cost-multiplier: 1.35
+      costs:
+        2: 900
+        3: 1500
+        4: 2400
+
+  spawner:
+    display-name: "&d&lSpawner Generator"
+    reward: zombie_spawner
+    item-material: SPAWNER
+    top-material: SPAWNER
+    starting-level: 1
+    max-level: 5
+    upgrade:
+      base-cost: 5000
+      cost-multiplier: 2.00
+      costs:
+        2: 5000
+        3: 12000
+        4: 25000

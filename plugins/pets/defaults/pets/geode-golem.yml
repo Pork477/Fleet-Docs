@@ -1,0 +1,16 @@
+# The filename is the pet ID. Keep it stable after players collect this pet.
+# Use & color codes in the name. Head accepts a texture URL, hash, gallery name, or material:EMERALD_BLOCK.
+# Numeric perks are bonuses per tier.
+# Optional lists: permissions and command-perks (IDs defined in integrations.yml).
+name: '&dGeode Golem'
+head: 'BUDDING_AMETHYST'
+mine-xp: 2
+xp-percent: 2
+
+mining-xp: 5
+
+# Equipped permission nodes (example: [example.harvest]).
+permissions: []
+# IDs of reusable equip/interval/unequip effects in integrations.yml.
+command-perks: []
+# See the perk key list at the bottom of integrations.yml for additional bonuses.

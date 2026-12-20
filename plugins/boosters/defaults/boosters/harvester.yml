@@ -1,0 +1,13 @@
+id: harvester
+display-name: "&aHarvester Hoe Booster"
+icon: DIAMOND_HOE
+multiplier: 2.0
+length-seconds: 600
+audience: GLOBAL
+bossbar:
+  color: GREEN
+  style: SEGMENTED_10
+hooks:
+  - harvesterhoe:xp
+  - harvesterhoe:auto_sell
+  - harvesterhoe:drops

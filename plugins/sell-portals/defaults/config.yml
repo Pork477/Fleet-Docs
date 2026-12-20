@@ -1,0 +1,138 @@
+# FleetSellPortals
+# Most values can be changed with /sellportal reload.
+
+settings:
+  # Sends extra placement/SkyBlock details to console.
+  debug: false
+
+portal-item:
+  name: '&dSell Portal'
+  lore:
+    - '&7Place this frame to create a sell portal.'
+    - '&7Drop configured items into it to sell them.'
+
+portal:
+  defaults:
+    max-balance: 25000000000.0
+    sell-multiplier: 1.0
+    auto-sell-enabled: true
+
+  placement:
+    # False is best for most SkyBlock servers because protection plugins often
+    # cancel the single frame placement before this plugin builds the full portal.
+    respect-cancelled-events: false
+
+  limits:
+    # Used when the player has no matching limit permission.
+    default: 1
+    # Ops, fleetsellportals.admin, and fleetsellportals.bypass.limit ignore limits.
+    permission-limits:
+      fleetsellportals.limit.1: 1
+      fleetsellportals.limit.3: 3
+      fleetsellportals.limit.5: 5
+      fleetsellportals.limit.10: 10
+
+  deletion:
+    # When true, deleting a portal deposits claimable balance to the owner.
+    auto-withdraw-balance: true
+    # Gives one sell portal item back to the player who confirms deletion.
+    return-item: true
+    # Keep false unless you are okay with deleting portals even if Vault payout fails.
+    allow-delete-when-payout-fails: false
+
+  history:
+    withdraw-history-limit: 10
+    withdraw-history-hover-lines: 6
+
+selling:
+  # How often placed portals scan dropped items. 20 ticks = 1 second.
+  scan-interval-ticks: 10
+  # Items can fall through end portal blocks, so this plugin sells items inside
+  # a 3x3 vertical zone around and below the portal.
+  sell-zone-horizontal-padding: 1.5
+  sell-zone-above: 1.0
+  sell-zone-below: 256.0
+  prices:
+    DIAMOND: 100.0
+    EMERALD: 75.0
+    GOLD_INGOT: 25.0
+    IRON_INGOT: 10.0
+    COAL: 2.0
+
+upgrades:
+  max-balance:
+    amount: 5000000000.0
+    cost-base: 250000.0
+    cost-growth: 1.35
+  sell-multiplier:
+    amount: 0.1
+    cost-base: 500000.0
+    cost-growth: 1.5
+
+hologram:
+  enabled: true
+  height: 2.95
+  line-spacing: 0.25
+  lines:
+    - '&b<> &9&lAUTOSELL PORTAL &b<>'
+    - ''
+    - '&b* &fAuto sell: &b${status}'
+    - '&b* &fSell multiplier: &b${multiplier}'
+    - '&b* &fMax balance: &a${max_balance}'
+    - ''
+    - '&b* &fTotal Sold: &a${amount}'
+    - '&b* &fClaimable Balance: &a${balance}'
+    - ''
+    - '&7&o((Right click portal to upgrade))'
+
+skyblock:
+  enabled: true
+  require-island: true
+  cleanup-deleted-islands: true
+  admin-bypass: true
+  # Keep false unless your exact SkyBlock hook is confirmed working.
+  # When false, failed hook detection will not silently block placement.
+  strict-island-detection: false
+  hook-priority:
+    - SuperiorSkyblock2
+    - BentoBox
+    - IridiumSkyblock
+    - uSkyBlock
+    - ASkyBlock
+
+messages:
+  no-permission: '&cYou do not have permission to do that.'
+  usage: '&cUsage: /sellportal <give|reload|admin> [player] [amount]'
+  give-usage: '&cUsage: /sellportal give <player> [amount]'
+  player-not-found: '&cThat player is not online.'
+  player-only: '&cOnly players can use that command.'
+  invalid-amount: '&cAmount must be a positive number.'
+  given: '&aGave {amount} sell portal(s) to {player}.'
+  received: '&aYou received {amount} sell portal(s).'
+  reloaded: '&aFleetSellPortals has been reloaded.'
+  placed: '&aSell portal placed.'
+  removed: '&eSell portal removed.'
+  portal-returned: '&aYour sell portal item was returned.'
+  blocked: '&cThere is not enough clear space to create a full sell portal.'
+  portal-limit-reached: '&cYou have reached your sell portal limit ({limit}).'
+  skyblock-not-island: '&cYou must place sell portals inside a SkyBlock island.'
+  skyblock-place-denied: '&cYou can only place sell portals on an island you own or are a member of.'
+  portal-gone: '&cThat sell portal no longer exists.'
+  not-owner: '&cOnly the portal owner can do that.'
+  no-collect-permission: '&cYou are not invited to use this sell portal.'
+  empty-balance: '&cThis sell portal has no claimable balance.'
+  withdrawn: '&aWithdrew {amount} from this sell portal.'
+  upgraded: '&aUpgraded this sell portal max balance by {amount} for {cost}.'
+  multiplier-upgraded: '&aUpgraded this sell portal multiplier by {amount} for {cost}.'
+  not-enough-money: '&cYou need {cost} to buy that upgrade.'
+  auto-sell-enabled: '&aAuto sell is now enabled for this portal.'
+  auto-sell-disabled: '&eAuto sell is now disabled for this portal.'
+  invited: '&aInvited {player} to collect from this sell portal.'
+  no-vault-delete: '&cThis portal has a balance, but Vault economy is unavailable or balance deletion is disabled.'
+  island-cleanup: '&eDeleted {portals} sell portal(s) from your removed island and deposited {amount} to your account.'
+  admin-teleported: '&aTeleported to sell portal.'
+  admin-deleted: '&eDeleted sell portal and paid any balance to the owner.'
+  admin-delete-failed: '&cCould not delete that portal because its balance could not be paid.'
+  admin-cleanup: '&eCleaned up {amount} invalid sell portal(s).'
+  admin-panel-unavailable: '&cThe admin panel is not ready yet.'
+  no-vault: '&cVault economy is not available. Install Vault and an economy plugin before portals can sell items.'

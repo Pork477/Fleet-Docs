@@ -1,0 +1,70 @@
+settings:
+  # Shows one bossbar per active booster that affects the player.
+  bossbar: true
+  bossbar-format: "&f&l{activator}'s &c&l{multiplier_percent} {booster_name_upper} &f&l| &f{remaining_clock}"
+  bossbar-max-bars-per-player: 5
+
+  # Sends players a short reminder when boosters affect them on join.
+  join-notifications: true
+  offline-notifications: true
+
+  sounds: true
+  save-interval-seconds: 60
+  confirm-multiplier-at: 3.0
+
+  # Safety caps for live effects and permission-based multiplier hooks.
+  max-health-cap: 40.0
+  permission-multipliers: true
+
+  # GLOBAL booster thank rewards. Commands run as console.
+  thank-reward:
+    enabled: true
+    amount: 100.0
+    commands:
+      - "eco give {player} {amount}"
+
+messages:
+  prefix: "&b&lFleetBoosters &8> &7"
+  no-permission: "&cYou do not have permission."
+  reloaded: "&aFleetBoosters reloaded."
+  player-only: "&cOnly players can use this command."
+  activation-confirm-required: "&eConfirm this booster before activating it."
+  booster-activated: "&7Activated &f%booster%&7."
+  booster-received: "&7You received &bx%amount% &f%booster%&7."
+  admin-action-logged: "&7Action logged to &flogs.yml&7."
+  global-booster-start:
+    - ""
+    - "&b&lFleetBoosters &8> &f{activator} &ahas started a &c&l{multiplier_percent} {booster_name}&a!"
+    - "&f| &7Audience: &bGLOBAL &8| &7Ends in: &f{duration}"
+  team-booster-start:
+    - "&b&lFleetBoosters &8> &f{activator} &ahas started a &c{multiplier_percent} {booster_name} &7for your team."
+    - "&f| &7Ends in: &b{duration}"
+  personal-booster-start:
+    - "&b&lFleetBoosters &8> &aYour &c{multiplier_percent} {booster_name} &ais now active."
+    - "&f| &7Ends in: &b{duration}"
+  thank-button: "&b&l[CLICK TO THANK] &7Thank &f{activator} &7and receive &a${amount}&7."
+  thank-hover: "&bClick to thank {activator} for boosting the server."
+  thank-received: "&b&lFleetBoosters &8> &7You thanked &f{activator} &7and received &a${amount}&7."
+  thank-owner: "&b&lFleetBoosters &8> &f{player} &7thanked you for running a &bglobal booster&7."
+  thank-unavailable: "&b&lFleetBoosters &8> &cThat booster cannot be thanked."
+  join-active: "&b&lFleetBoosters &8> &aThere are &f{count} &aactive boosters affecting you."
+  offline-booster-header: "&b&lFleetBoosters &8> &7Offline booster update:"
+  offline-booster-active: "&f| &a{booster} &7has &b{remaining} &7left."
+  offline-booster-expired: "&f| &c{booster} &7ended while you were offline."
+
+fleetcoins:
+  enabled: true
+  mode-refresh-seconds: 60
+  selector-report:
+    enabled: true
+    no-booster: "&8\u27df No coin booster active :("
+    line: "&d{multiplier_percent} Coins Booster &8| &f{remaining_clock}"
+    detail: "&7By &f{activator} &8\u2022 &7{mode}"
+
+# Common placeholders:
+# {active_id}, {booster}, {booster_name}, {booster_name_upper}, {activator},
+# {audience}, {duration}, {remaining}, {remaining_clock}, {multiplier},
+# {multiplier_percent}, {amount}, {player}, {count}
+
+gui:
+  border-material: LIGHT_BLUE_STAINED_GLASS

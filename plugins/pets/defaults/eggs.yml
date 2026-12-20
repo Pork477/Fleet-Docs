@@ -1,0 +1,8 @@
+# Each pool ID is usable with /pets admin egg <player> <pool>.
+# Entries use pet filenames without .yml. Weight / total weight = hatch chance.
+# The starter example gives a 50%, 30%, and 20% chance respectively.
+eggs:
+  starter:
+    harvest-sprite: 5
+    geode-golem: 3
+    void-wisp: 2

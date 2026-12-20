@@ -1,0 +1,409 @@
+# =============================================================================
+#   Fleet Harvester Hoes — Configuration
+# =============================================================================
+#   Per-player farming zones, upgradeable hoes, fully customizable economy.
+#
+#   Reload with /harvester reload after editing.
+#
+#   Color codes use the § (section) symbol.  In YAML, prefer the alternate
+#   ampersand syntax & only if you know the host plugin translates it — this
+#   plugin reads § directly, so always use § (e.g. §6 for gold, §c for red).
+# =============================================================================
+
+
+# ── Global Settings ─────────────────────────────────────────────────────────
+settings:
+  # Crops can only be harvested inside a registered farming zone.
+  # Set false to allow harvesting any crop world-wide with a Harvester Hoe.
+  require-zone: true
+
+  # Visual + audio feedback toggles
+  particles: true
+  sounds: true
+
+  # How often (seconds) auto-save flushes data to disk.
+  auto-save-interval: 300
+
+  # How long (ms) a harvested crop tile stays "broken" for the harvester
+  # before its virtual regrow packet fires.  Other players never see the break.
+  zone-regrow-ms: 3500
+
+  # Maximum number of tiles a single farming zone may cover.
+  max-zone-area: 4096
+
+
+# ── Hoe Item Customization ──────────────────────────────────────────────────
+# Controls the look and behavior of the Harvester Hoe item itself.
+item:
+  # Base material the hoe is created from.  Must be a Bukkit Material.
+  # Recommended hoes: NETHERITE_HOE, DIAMOND_HOE, GOLDEN_HOE, IRON_HOE.
+  material: NETHERITE_HOE
+
+  # Display name for newly-crafted/given hoes.  Existing hoes keep their name
+  # until refreshed (a level-up or successful upgrade refreshes the lore).
+  display-name: "§6§lFLEET HARVESTER HOE"
+
+  # Enchanted glint shown on the hoe.
+  glint: true
+
+  # Item is unbreakable in survival.
+  unbreakable: true
+
+  # Cooldown between rapid harvests, in ticks (20 ticks = 1 second).
+  # Each level of Haste shaves 1 tick off this floor.
+  base-cooldown-ticks: 3
+
+
+# ── Player XP & Level ───────────────────────────────────────────────────────
+xp:
+  # Soft cap shown in placeholders / GUI.  Players can technically exceed this
+  # but the level field stops advancing past max-level.
+  max-level: 100
+
+
+# ── Enchantment Tuning ──────────────────────────────────────────────────────
+# Numeric levers that controlled hard-coded values in older versions.
+# Chance enchants use a diminishing curve capped by their max-percent value.
+# This keeps higher levels useful without making big effects fire every swing.
+enchant-tuning:
+
+  # Fortune — drop-bonus % per level (e.g. L4 with 25 = +100% drops)
+  fortune-percent-per-level: 25
+
+  # XP Boost — bonus XP % per level (25 = +25% XP per level)
+  xp-boost-percent-per-level: 25
+
+  # Cultivator — flat extra XP per level when harvesting a "rare" crop
+  # (Sweet Berries, Cocoa, Nether Wart, Torchflower, Pitcher Plant)
+  cultivator-bonus-xp-per-level: 2
+
+  # Divine Harvest — XP & drop multiplier:  total = base × (1 + level)
+  divine-harvest-multiplier-per-level: 1
+
+  # Trench — % chance per level to harvest the full 8×8 area
+  trench-percent-per-level: 5
+  trench-max-percent: 12
+
+  # Air-Strike — % chance per level to fire a circular nuke
+  air-strike-percent-per-level: 2
+  air-strike-max-percent: 10
+  # Air-Strike radius:  level × this number  (e.g. 3 = L1 radius 3, L5 radius 15)
+  air-strike-radius-per-level: 3
+
+  # TNT — % chance per level for TNT to spawn after a harvest
+  tnt-percent-per-level: 3
+  tnt-max-percent: 12
+  # TNT spherical blast radius (block radius around the TNT entity).
+  tnt-blast-radius: 3
+
+  # Bountiful — % chance per level to double the entire harvest yield
+  bountiful-percent-per-level: 10
+  bountiful-max-percent: 30
+
+  # Double-Drop — % chance per level to double the per-block drop stack
+  double-drop-percent-per-level: 5
+  double-drop-max-percent: 30
+
+  # Transmute — % chance per level to upgrade a crop drop to a higher tier
+  # (e.g. Wheat → Carrots → Potatoes → ... → Pitcher Plant)
+  transmute-percent-per-level: 2
+  transmute-max-percent: 20
+  # Transmute tier-jump scaling: every N levels grants +1 extra tier hop
+  # (e.g. 10 → L1–9 jumps 1 tier, L10–19 jumps 2 tiers, etc., capped below)
+  transmute-extra-tier-every: 10
+  transmute-max-tiers: 4
+
+  # Haste — ticks-per-level shaved from base-cooldown-ticks (above)
+  haste-ticks-per-level: 1
+  # Haste also adds attack speed to the hoe so client-side swings feel faster.
+  haste-attack-speed-per-level: 0.35
+  haste-max-attack-speed-bonus: 4.0
+
+
+# ── Hoe Upgrades (legacy tier-based system, kept for back-compat) ──────────
+# Modern installs should use the Enchantment GUI instead.
+upgrades:
+  area-harvest:
+    max-tier: 5
+    xp-costs: [200, 600, 1400, 2800, 5000]
+    radii: [1, 2, 3, 4, 5]
+    display-name: "§6Area Harvest"
+
+  fortune:
+    max-tier: 5
+    xp-costs: [300, 900, 2000, 4000, 7000]
+    multipliers: [25, 50, 100, 150, 200]
+    display-name: "§eFortune Boost"
+
+  replenish:
+    max-tier: 4
+    xp-costs: [500, 1500, 3000, 6000]
+    regrow-shave-ms: [500, 1500, 2500, 3450]
+    display-name: "§bReplenish"
+
+  xp-boost:
+    max-tier: 4
+    xp-costs: [150, 500, 1200, 2500]
+    multipliers: [25, 50, 100, 200]
+    display-name: "§dXP Boost"
+
+
+# ── Crop Progression ────────────────────────────────────────────────────────
+# Order matters!  This is the tier ladder Transmute uses to upgrade crops.
+#   level-required  : minimum player level before this crop appears as unlockable
+#   xp-unlock-cost  : player XP spent to permanently unlock this crop (0 = free)
+#   xp-per-harvest  : XP earned per crop block harvested (before XP Boost)
+crop-progression:
+
+  WHEAT:
+    display-item: WHEAT_SEEDS
+    level-required: 1
+    xp-unlock-cost: 0
+    xp-per-harvest: 1
+    description: "The classic starter crop."
+
+  CARROTS:
+    display-item: CARROT
+    level-required: 1
+    xp-unlock-cost: 0
+    xp-per-harvest: 1
+    description: "Easy to grow, solid XP."
+
+  POTATOES:
+    display-item: POTATO
+    level-required: 1
+    xp-unlock-cost: 0
+    xp-per-harvest: 1
+    description: "Hearty and reliable."
+
+  BEETROOTS:
+    display-item: BEETROOT_SEEDS
+    level-required: 2
+    xp-unlock-cost: 150
+    xp-per-harvest: 2
+    description: "A step up from the basics."
+
+  MELON:
+    display-item: MELON_SLICE
+    level-required: 4
+    xp-unlock-cost: 500
+    xp-per-harvest: 3
+    description: "Juicy and rewarding."
+
+  PUMPKIN:
+    display-item: PUMPKIN
+    level-required: 6
+    xp-unlock-cost: 900
+    xp-per-harvest: 4
+    description: "A heavier harvest."
+
+  SWEET_BERRIES:
+    display-item: SWEET_BERRIES
+    level-required: 9
+    xp-unlock-cost: 1800
+    xp-per-harvest: 5
+    description: "Prickly but worth it."
+
+  COCOA:
+    display-item: COCOA_BEANS
+    level-required: 14
+    xp-unlock-cost: 4000
+    xp-per-harvest: 7
+    description: "Rare and exotic."
+
+  NETHER_WART:
+    display-item: NETHER_WART
+    level-required: 20
+    xp-unlock-cost: 9000
+    xp-per-harvest: 10
+    description: "Nether magic. High risk, high reward."
+
+  TORCHFLOWER:
+    display-item: TORCHFLOWER_SEEDS
+    level-required: 30
+    xp-unlock-cost: 20000
+    xp-per-harvest: 14
+    description: "Ancient and mysterious."
+
+  PITCHER_PLANT:
+    display-item: PITCHER_POD
+    level-required: 45
+    xp-unlock-cost: 50000
+    xp-per-harvest: 20
+    description: "The rarest crop. Endgame farming."
+
+
+# ── Enchantment Costs ───────────────────────────────────────────────────────
+# Cost(N) = base-cost × cost-multiplier^(N-1).  Tune to balance economy.
+# Optional head-value: paste a Base64 "Value" string from minecraft-heads.com
+# to override the bundled enchant icon.
+enchantments:
+
+  area-harvest:
+    base-cost: 200
+    cost-multiplier: 2.0
+
+  fortune:
+    base-cost: 300
+    cost-multiplier: 2.2
+
+  xp-boost:
+    base-cost: 150
+    cost-multiplier: 2.0
+
+  haste:
+    base-cost: 250
+    cost-multiplier: 1.8
+
+  key-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    # Chance uses the same diminishing capped curve as the harvest enchants.
+    key-chance: 5
+    key-max-chance: 25
+    # Console command. {player} = harvesting player's name.
+    #   CrateReloaded: "cr key give {player} common 1"
+    #   CrazyCrates:   "crazycrates give {player} common 1"
+    key-command: "give {player} tripwire_hook 1"
+
+  money-finder:
+    base-cost: 500
+    cost-multiplier: 2.5
+    money-chance: 5
+    money-max-chance: 25
+    # {player} = name, {level} = current enchant level
+    money-command: "eco give {player} 100"
+
+  air-strike:
+    base-cost: 1200
+    cost-multiplier: 2.8
+
+  tnt-enchant:
+    base-cost: 800
+    cost-multiplier: 2.3
+
+  trench:
+    base-cost: 1000
+    cost-multiplier: 2.6
+
+  bountiful:
+    base-cost: 700
+    cost-multiplier: 2.4
+
+  cultivator:
+    base-cost: 400
+    cost-multiplier: 2.1
+
+  divine-harvest:
+    base-cost: 5000
+    cost-multiplier: 3.0
+
+  double-drop:
+    base-cost: 600
+    cost-multiplier: 2.3
+
+  transmute:
+    base-cost: 900
+    cost-multiplier: 2.5
+
+  spawner-finder:
+    base-cost: 750
+    cost-multiplier: 2.6
+    # Chance uses the same diminishing capped curve as the harvest enchants.
+    spawner-chance: 3
+    spawner-max-chance: 15
+    # Console command. {player} = name, {level} = current enchant level.
+    #   SpawnerShop:   "givespawner {player} ZOMBIE 1"
+    #   CrazyCrates:   "crazycrates give {player} spawner 1"
+    spawner-command: "give {player} spawner 1"
+
+  auto-sell:
+    base-cost: 250000
+    cost-multiplier: 1.0
+
+
+# ── Auto-Sell Crop Prices ───────────────────────────────────────────────────
+# Money paid per item when Auto-Sell intercepts a drop.  Keys must be Bukkit
+# Material names of the dropped crop ITEM (not the block).  Requires Vault.
+auto-sell:
+  prices:
+    WHEAT: 2.5
+    CARROT: 3.0
+    POTATO: 3.0
+    BEETROOT: 4.0
+    MELON_SLICE: 5.0
+    PUMPKIN: 6.0
+    SWEET_BERRIES: 8.0
+    COCOA_BEANS: 12.0
+    NETHER_WART: 15.0
+    TORCHFLOWER: 25.0
+    PITCHER_PLANT: 40.0
+
+
+# ── Messages ────────────────────────────────────────────────────────────────
+# All player-facing text the plugin sends.  Placeholders:
+#   {player}     → player name
+#   {amount}     → numeric value (XP, money, count, etc.)
+#   {available}  → player's currently-available XP
+#   {level}      → current enchant or hoe level
+#   {radius}     → effect radius
+#   {crop}       → crop display name
+#   {zone}       → zone name
+#   {currency}   → formatted money (Vault-formatted)
+#   {location}   → "x, y, z (world)"
+#   {max}        → maximum allowed value (e.g. zone area cap)
+#   {enchant}    → enchant display name
+# Missing placeholders are silently left as-is.  Set a value to "" to suppress.
+messages:
+
+  # Item / general
+  no-permission: "§cYou don't have permission to use this!"
+  must-hold-hoe: "§cYou must be holding your Fleet Harvester Hoe!"
+  need-hoe-to-harvest: "§c✗ You need a §6Fleet Harvester Hoe §cto harvest these crops!"
+  receive-hoe: "§6§l✔ You received a Fleet Harvester Hoe!"
+  receive-hoe-from-admin: "§6§l✔ You received a Fleet Harvester Hoe from an admin!"
+  give-hoe-to: "§aGave a Fleet Harvester Hoe to §e{player}§a."
+  no-crops-in-range: "§7No fully-grown crops in range."
+  inventory-full: "§c⚠ §lInventory full! §cSome crops dropped on the ground."
+  config-reloaded: "§a✔ Fleet Harvester Hoes config reloaded."
+  progress-reset: "§c§lYour Fleet Harvester Hoes progress has been reset by an admin."
+
+  # Enchant trigger announcements
+  air-strike-fired: "§c§l⚡ AIR STRIKE! §7Radius {radius} cleared!"
+  trench-fired: "§b§l⛏ TRENCH! §78×8 area harvest triggered!"
+  bountiful-fired: "§6§l✦ BOUNTIFUL! §7Double drops this harvest!"
+  tnt-fired: "§c§l💣 TNT! §7A crop bomb has been placed!"
+  transmute-fired: "§d§l⚗ TRANSMUTE! §7Upgraded §f{amount}§7 drop(s) to a higher-tier crop!"
+  key-found: "§6§l🔑 KEY FOUND! §7Lucky harvest!"
+  money-found: "§a§l💰 MONEY FOUND! §7Eco reward triggered!"
+  spawner-found: "§5§l✦ SPAWNER FOUND! §7Lucky harvest!"
+
+  # Auto-sell action bar
+  auto-sell-actionbar: "§a§l✦ AUTO-SELL §8» §a+{currency}"
+
+  # Action bar XP
+  xp-actionbar: "§6⚡ §e+{amount} §6XP{level-suffix}"
+  xp-level-suffix: " §8● §7Hoe Lv §6{level}"
+
+  # Crop NPC / unlock flow
+  crop-locked-level: "§c✗ You need farming level §e{level} §cto unlock this crop."
+  crop-need-xp: "§c✗ Not enough XP! Need §e{amount} §cXP. §7(You have §e{available}§7)"
+  crop-unlocked: "§a✔ Unlocked §e{crop}§a! §8(-{amount} XP)"
+  crop-selected: "§a✔ Your crops in §6{zone} §awill now grow §e{crop}§a!"
+  crop-must-unlock: "§c✗ Unlock this crop first via the Crop Changer NPC."
+
+  # Zone wand
+  wand-mode-enabled-1: "§6[Fleet] §eWand mode enabled for zone §6'{zone}'§e."
+  wand-mode-enabled-2: "§7Click the §abottom corners§7 of your farm area."
+  wand-mode-enabled-3: "§7Left-click → §aPos 1§7,  Right-click → §bPos 2§7."
+  wand-mode-disabled: "§6[Fleet] §7Wand mode disabled."
+  wand-pos1-set: "§a[Pos 1] §7Set to §f{location}"
+  wand-pos2-set: "§b[Pos 2] §7Set to §f{location}"
+  wand-different-worlds: "§c✗ Both corners must be in the same world. Re-select."
+  wand-too-large: "§c✗ Zone too large ({amount} tiles). Max is {max}."
+  wand-both-set: "§a✔ Both corners set! §eOpening crop selection..."
+
+  # Hoe upgrade GUI
+  upgrade-success: "§a✔ {enchant} §aupgraded to Level §6{level}§a! §8(-{amount} XP)"
+  upgrade-too-expensive: "§c✗ Not enough XP! Need §e{amount} §c(You have §e{available}§c)"
+  upgrade-unknown: "§cUnknown enchantment."

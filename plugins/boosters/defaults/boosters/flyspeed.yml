@@ -1,0 +1,11 @@
+id: flyspeed
+display-name: "&bFly Speed Booster"
+icon: FEATHER
+multiplier: 1.5
+length-seconds: 300
+audience: PERSONAL
+bossbar:
+  color: WHITE
+  style: SOLID
+hooks:
+  - vanilla:flyspeed

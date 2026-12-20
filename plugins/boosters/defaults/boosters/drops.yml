@@ -1,0 +1,11 @@
+id: drops
+display-name: "&bMob Drops Booster"
+icon: DIAMOND_SWORD
+multiplier: 2.0
+length-seconds: 600
+audience: GLOBAL
+bossbar:
+  color: PURPLE
+  style: SEGMENTED_12
+hooks:
+  - vanilla:mob_drops

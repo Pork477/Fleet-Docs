@@ -1,0 +1,250 @@
+auto-detect: true
+show-missing-hooks: false
+
+# Command fallback hooks are selectable hook IDs that run console commands when
+# a booster using that hook starts or ends. Leave command lists empty unless
+# the plugin you use exposes a command/permission workflow for that reward.
+# Placeholders: {player}, {activator}, {booster}, {booster_name}, {active_id},
+# {audience}, {duration}, {remaining}, {multiplier}, {multiplier_percent}
+#
+# Note on the BattlePass entries below: BattlePass hooks ALSO have a built-in
+# native bridge that calls /bpa boosters add automatically when a booster
+# starts. The start/end commands here run IN ADDITION to the native bridge,
+# so leave them empty unless you want extra side effects (e.g. broadcasts).
+command-fallback-hooks:
+  "askyblock:challenges":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "askyblock:level":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "battlepass:points":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "battlepass:progress":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "bentobox:challenges":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "bentobox:level":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "bskyblock:challenges":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "bskyblock:generator":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "cyberlevels:level_reward":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "deluxesellwands:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "deluxesellwands:tokens":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "ecojobs:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "ecojobs:points":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "ecoskills:stat":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "essentials:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "essentials:sell":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "fabledskyblock:missions":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "fabledskyblock:worth":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "iridiumskyblock:crystals":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "iridiumskyblock:missions":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "iridiumskyblock:value":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalcredits:credits":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalcredits:shop_discount":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalexpshop:discount":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalexpshop:exp":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalmobswords:essence":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalmobswords:mobs":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalmobswords:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalmobswords:xp":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpets:boost":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpets:xp":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpickaxes:blocks":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpickaxes:essence":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpickaxes:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalpickaxes:xp":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalrods:essence":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalrods:fishes":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "rivalrods:money":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "shopguiplus:buy_discount":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "shopguiplus:sell":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "skyblock:generator":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "skyblock:missions":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "superiorskyblock:generator":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "superiorskyblock:missions":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+  "superiorskyblock:worth":
+    run-for-each-affected: true
+    start-commands: []
+    end-commands: []
+
+integrations:
+  AuraSkills:
+    enabled: true
+  BattlePass:
+    enabled: true
+  CyberLevels:
+    enabled: true
+  DeluxeSellwands:
+    enabled: true
+  EcoJobs:
+    enabled: true
+  EconomyShopGUI:
+    enabled: true
+  ShopGUIPlus:
+    enabled: true
+  EcoSkills:
+    enabled: true
+  Essentials:
+    enabled: true
+  Jobs:
+    enabled: true
+  mcMMO:
+    enabled: true
+  FleetSellPortals:
+    enabled: true
+  HarvesterHoe:
+    enabled: true
+  RivalPickaxes:
+    enabled: true
+  RivalHarvesterHoes:
+    enabled: true
+  RivalFishingRods:
+    enabled: true
+  RivalMobSwords:
+    enabled: true
+  RivalPets:
+    enabled: true
+  RivalCredits:
+    enabled: true
+  RivalExpShop:
+    enabled: true
+  SuperiorSkyblock2:
+    enabled: true
+  BentoBox:
+    enabled: true
+  BSkyBlock:
+    enabled: true
+  ASkyBlock:
+    enabled: true
+  IridiumSkyblock:
+    enabled: true
+  FabledSkyBlock:
+    enabled: true
+  OraxenSkyBlock:
+    enabled: true

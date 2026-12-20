@@ -1,0 +1,22 @@
+# FleetPets server settings
+# Apply file edits with /pets admin reload. Use spaces for YAML indentation.
+# Pet definitions live in pets/. Egg weights, integrations, menus and chat each
+# have a separate file. Player collections are stored in players/<uuid>.yml.
+
+# Maximum pets a player can hold. fleetpets.storage.<number> raises this limit.
+storage: 27
+# Simultaneous companions (0–5). Override with fleetpets.equip.<number>.
+equip: 5
+# Fusion consumes a matching stored duplicate and increases the keeper by one tier.
+max-tier: 5
+# Disable visible followers while keeping equipped bonuses active.
+show-companions: true
+# Play a level-up sound when a player hatches an egg or completes fusion.
+celebration-sounds: true
+# Text on the physical egg. {pool} is the pool ID from eggs.yml.
+egg-name: '&e{pool} Pet Egg'
+egg-lore:
+  - '&7Right-click to hatch.'
+
+# Vertical adjustment for all follower positions, in blocks.
+follower-height-offset: 0.25
